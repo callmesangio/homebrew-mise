@@ -1,24 +1,23 @@
 # callmesangio/mise
 
 A Homebrew tap that installs [mise][mise] from its **official release
-binaries**, packaged as a cask. macOS only, on both Apple silicon and
-Intel.
+binaries**, packaged as a cask. It works on macOS (Apple silicon and
+Intel) and 64-bit Linux (ARM and x86).
 
 ## Why this tap exists
 
-The mise docs [discourage the Homebrew formula][homebrew-advice]:
+The mise docs [recommend the official binaries over the Homebrew
+formula][homebrew-advice]:
 
-> The Homebrew formula is convenient, but it is not the preferred
-> installation method. Homebrew builds mise separately from the official,
-> more optimized release binaries. For the best performance and fastest
-> access to new releases, use the [`mise.run`][mise-run] installer instead.
+> Homebrew builds mise from source with its own settings; the official
+> binaries from [mise.run][mise-run] are faster and arrive sooner.
 
 That leaves you choosing between upstream's advice and keeping mise under
 your package manager. This tap removes the choice: the cask pulls the
-prebuilt macOS binary straight from the [GitHub release][releases]. Those
-are the same artifacts `mise.run` installs from, just the `.tar.xz` rather
-than its `.tar.gz`. You get the official binary *and* `brew upgrade`,
-`brew uninstall`, and `Brewfile` support.
+prebuilt binary straight from the [GitHub release][releases]. It's the same
+official build that `mise.run` installs, just from a different archive
+format. You get the official binary *and* `brew upgrade`, `brew uninstall`,
+and `Brewfile` support.
 
 Shell completions and the `mise` manpage are installed along with the
 binary.
@@ -29,10 +28,11 @@ binary.
 brew install --cask callmesangio/mise/callmesangio-mise
 ```
 
-Or tap first, then install:
+Or tap first, trust the cask, then install:
 
 ```sh
 brew tap callmesangio/mise
+brew trust --cask callmesangio/mise/callmesangio-mise
 brew install --cask callmesangio-mise
 ```
 
@@ -40,7 +40,7 @@ In a `Brewfile`:
 
 ```ruby
 tap "callmesangio/mise"
-cask "callmesangio-mise"
+cask "callmesangio/mise/callmesangio-mise", trusted: true
 ```
 
 > [!IMPORTANT]
@@ -67,11 +67,11 @@ brew uninstall --cask callmesangio-mise
 brew untap callmesangio/mise
 ```
 
-Note that this removes the mise binary only. Tools, plugins, and cached
-downloads under `~/.local/share/mise` are left in place; delete that
-directory too for a full cleanup.
+To also remove the tools and data mise installed, see the [mise
+docs][uninstalling].
 
 [mise]: https://mise.jdx.dev/
 [homebrew-advice]: https://mise.jdx.dev/installing-mise.html#homebrew
 [mise-run]: https://mise.jdx.dev/installing-mise.html#mise-run
+[uninstalling]: https://mise.jdx.dev/installing-mise.html#uninstalling
 [releases]: https://github.com/jdx/mise/releases
