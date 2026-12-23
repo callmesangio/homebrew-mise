@@ -2,11 +2,11 @@ cask "callmesangio-mise" do
   arch arm: "arm64", intel: "x64"
   os macos: "macos", linux: "linux"
 
-  version "2026.12.15"
-  sha256 arm:          "5c8c0e6b89531d9fb071856aedc34980832691f290ca200fd3414e7d6a45f45f",
-         intel:        "3a98d53601dab9159bf239267ee3d1272b93c33d3df3a093cb06d28a08b48e9c",
-         arm64_linux:  "68f90063da148510d6c396ad01b20686d7b5794cb88e117185684760be54a530",
-         x86_64_linux: "96391ec0da41ec9409ca52f0c17bd795e4264f2af30dc344b6f8e42a73ce2aaf"
+  version "2026.12.16"
+  sha256 arm:          "0c1d488f8868b22feb41f5e246402d6c6286ed660af0eb9b3d09903016027980",
+         intel:        "0a8f74bf52edaf965f417638745ca232fc14485a468c7188810f0f0f3d7daed2",
+         arm64_linux:  "d0a22afb7d2be72cbdeb796dfe5de92c41a8d2515d37fcfeea45e7a85c6ed29a",
+         x86_64_linux: "f3830b2dfbab0b7cf2c8272c7c3ab1ba0978e6fee0e23d34f674dd903b7fd4bf"
 
   url "https://github.com/jdx/mise/releases/download/v#{version}/mise-v#{version}-#{os}-#{arch}.tar.xz"
   name "mise"
